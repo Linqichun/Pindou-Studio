@@ -62,7 +62,7 @@ jobs:
   # 失败不阻断:IndexNow 是加速通道,提交失败不该让「代码已经构建通过」这件事变红。
   indexnow:
     needs: build-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Aswellle/Pindou-Studio' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -119,7 +119,7 @@ jobs:
   # 未配置 Secret 时脚本打印跳过并退出 0,不会把 CI 变红。
   baidu-push:
     needs: build-and-test
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'Aswellle/Pindou-Studio' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
