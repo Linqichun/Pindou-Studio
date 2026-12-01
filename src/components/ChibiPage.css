@@ -1,0 +1,817 @@
+.chibi-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px clamp(18px, 4vw, 54px) 42px;
+  background:
+    radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--accent-soft) 70%, transparent), transparent 32%),
+    var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.chibi-hero {
+  width: min(1240px, 100%);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.chibi-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.chibi-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.chibi-hero p {
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.chibi-model-badge {
+  min-width: 214px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border-color));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.chibi-model-badge span {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.chibi-model-badge strong {
+  margin: 1px 0 3px;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.chibi-model-badge small {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.chibi-service-note {
+  width: min(1240px, 100%);
+  margin: 0 auto 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--warning-border);
+  border-radius: 10px;
+  background: var(--warning-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.chibi-service-note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--warning) 13%, transparent);
+  font-family: var(--font-mono);
+}
+
+.chibi-workspace {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(360px, 0.88fr) minmax(440px, 1.12fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.chibi-panel {
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  box-shadow: 0 12px 34px rgba(43, 36, 32, 0.06);
+}
+
+.chibi-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chibi-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.chibi-panel-heading > span {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chibi-panel-heading h2 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chibi-panel-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.chibi-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.chibi-dropzone {
+  min-height: 188px;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--border-color));
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.chibi-dropzone:hover,
+.chibi-dropzone.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.chibi-upload-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--bg-primary);
+  color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.chibi-dropzone strong {
+  font-size: 13px;
+}
+
+.chibi-dropzone small {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.chibi-upload-preview {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  gap: 13px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+}
+
+.chibi-upload-preview img {
+  width: 94px;
+  height: 94px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.chibi-file-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+}
+
+.chibi-file-meta span {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chibi-file-meta button,
+.chibi-text-button {
+  width: max-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chibi-field {
+  min-width: 0;
+}
+
+.chibi-label-row {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chibi-label-row label,
+.chibi-fieldset legend {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chibi-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chibi-field textarea {
+  width: 100%;
+  min-height: 178px;
+  padding: 12px 13px;
+  resize: vertical;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.75;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.chibi-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.chibi-prompt-meta {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.chibi-fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+.chibi-fieldset legend {
+  margin-bottom: 8px;
+}
+
+.chibi-level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.chibi-choice {
+  min-width: 0;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.chibi-choice strong {
+  font-size: 11px;
+}
+
+.chibi-choice span {
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.chibi-choice.is-selected,
+.chibi-segment button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chibi-setting-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 12px;
+}
+
+.chibi-segment {
+  display: flex;
+  gap: 5px;
+}
+
+.chibi-segment button {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chibi-ratio-grid button {
+  white-space: nowrap;
+}
+
+.chibi-switch-row {
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.chibi-switch-row > span {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chibi-switch-row strong {
+  font-size: 11px;
+}
+
+.chibi-switch-row small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.chibi-switch-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chibi-switch-row i {
+  position: relative;
+  width: 39px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--border-color);
+  transition: 160ms ease;
+}
+
+.chibi-switch-row i::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  box-shadow: 0 1px 4px var(--shadow-md);
+  content: "";
+  transition: 160ms ease;
+}
+
+.chibi-switch-row input:checked + i {
+  background: var(--accent);
+}
+
+.chibi-switch-row input:checked + i::after {
+  transform: translateX(17px);
+}
+
+.chibi-switch-row input:focus-visible + i {
+  outline: 3px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.chibi-generate {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.chibi-generate:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.chibi-generate:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.chibi-cost-hint {
+  margin: -9px 0 0;
+  color: var(--text-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+.chibi-result-panel {
+  min-height: 690px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chibi-canvas {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 525px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background:
+    linear-gradient(45deg, color-mix(in srgb, var(--bg-secondary) 70%, transparent) 25%, transparent 25%) 0 0 / 22px 22px,
+    linear-gradient(-45deg, color-mix(in srgb, var(--bg-secondary) 70%, transparent) 25%, transparent 25%) 0 11px / 22px 22px,
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--bg-secondary) 70%, transparent) 75%) 11px -11px / 22px 22px,
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--bg-secondary) 70%, transparent) 75%) -11px 0 / 22px 22px,
+    var(--bg-primary);
+}
+
+.chibi-result-image {
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  animation: chibi-reveal 300ms ease-out;
+}
+
+@keyframes chibi-reveal {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.chibi-empty-state {
+  width: min(470px, calc(100% - 38px));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 21px;
+  text-align: center;
+}
+
+.chibi-demo-frame {
+  position: relative;
+  width: min(340px, 100%);
+  overflow: hidden;
+  border: 9px solid color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  border-radius: 24px;
+  box-shadow: 0 16px 38px rgba(43, 36, 32, 0.13);
+  transform: rotate(-1.25deg);
+}
+
+.chibi-demo-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  object-fit: cover;
+}
+
+.chibi-demo-frame span {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(28, 22, 18, 0.68);
+  color: #fff;
+  font-size: 9px;
+  backdrop-filter: blur(6px);
+}
+
+.chibi-empty-state strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.chibi-empty-state p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.chibi-generating,
+.chibi-error-state {
+  width: min(330px, calc(100% - 40px));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.chibi-orbit,
+.chibi-error-state > span {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chibi-orbit {
+  animation: chibi-breathe 1.5s ease-in-out infinite;
+}
+
+@keyframes chibi-breathe {
+  50% { transform: scale(1.08); box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 7%, transparent); }
+}
+
+.chibi-generating strong,
+.chibi-error-state strong {
+  font-size: 16px;
+}
+
+.chibi-generating p,
+.chibi-error-state p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.chibi-progress-line {
+  width: 170px;
+  height: 3px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--border-color);
+}
+
+.chibi-progress-line::after {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  content: "";
+  animation: chibi-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes chibi-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(345%); }
+}
+
+.chibi-error-state > span {
+  width: 56px;
+  height: 56px;
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.chibi-error-state button {
+  margin-top: 18px;
+  padding: 9px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chibi-result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 9px;
+}
+
+.chibi-primary-action,
+.chibi-secondary-action {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chibi-primary-action {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.chibi-secondary-action {
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.chibi-primary-action:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.chibi-transfer-error,
+.chibi-inline-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.chibi-inline-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.chibi-privacy-note {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.chibi-spin {
+  animation: chibi-spin 0.9s linear infinite;
+}
+
+@keyframes chibi-spin {
+  to { transform: rotate(360deg); }
+}
+
+.mobile-page-area > .chibi-page {
+  flex: none;
+  min-height: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 880px) {
+  .chibi-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .chibi-result-panel {
+    min-height: auto;
+  }
+
+  .chibi-canvas {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chibi-page {
+    padding: 20px 13px 32px;
+  }
+
+  .chibi-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .chibi-hero h1 {
+    font-size: 32px;
+  }
+
+  .chibi-hero p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .chibi-model-badge {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .chibi-panel {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .chibi-dropzone {
+    min-height: 160px;
+  }
+
+  .chibi-level-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chibi-choice {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .chibi-setting-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chibi-prompt-meta span:first-child {
+    max-width: 78%;
+  }
+
+  .chibi-canvas {
+    min-height: 390px;
+  }
+
+  .chibi-result-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chibi-result-image,
+  .chibi-orbit,
+  .chibi-progress-line::after,
+  .chibi-spin {
+    animation: none;
+  }
+}
